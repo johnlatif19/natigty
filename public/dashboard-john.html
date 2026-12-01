@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#082F5F">
+  <title>لوحة التحكم | نتيجتي NETIGTY</title>
+  <link rel="icon" type="image/webp" href="/assets/images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/dashboard-john.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell" hidden>
+
+    <aside class="sidebar" id="sidebar" aria-label="قائمة لوحة التحكم">
+      <div class="sidebar-brand">
+        <img src="/assets/images/logo.webp" alt="" class="sidebar-logo" width="40" height="40">
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-name">نتيجتي</span>
+          <span class="sidebar-brand-sub">لوحة التحكم</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item is-active" data-view="overview" type="button">
+          <span class="nav-item-icon" aria-hidden="true">▦</span>
+          <span>نظرة عامة</span>
+        </button>
+        <button class="nav-item" data-view="students" type="button">
+          <span class="nav-item-icon" aria-hidden="true">▤</span>
+          <span>نتائج الطلاب</span>
+        </button>
+        <button class="nav-item" data-view="add" type="button">
+          <span class="nav-item-icon" aria-hidden="true">＋</span>
+          <span>إضافة نتيجة</span>
+        </button>
+        <button class="nav-item" data-view="import" type="button">
+          <span class="nav-item-icon" aria-hidden="true">⇪</span>
+          <span>استيراد النتائج</span>
+        </button>
+        <button class="nav-item" data-view="export" type="button">
+          <span class="nav-item-icon" aria-hidden="true">⇩</span>
+          <span>تصدير البيانات</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="nav-item nav-item-logout" id="logout-btn" type="button">
+          <span class="nav-item-icon" aria-hidden="true">⏻</span>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="topbar-menu" id="menu-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="topbar-title" id="view-title">نظرة عامة</h1>
+        <div class="topbar-actions">
+          <span class="topbar-user" id="topbar-user">—</span>
+        </div>
+      </header>
+
+      <main class="view-area" id="view-area">
+
+        <section class="view" id="view-overview" data-view="overview">
+          <div class="stats-grid" id="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">إجمالي الطلاب</span>
+              <span class="stat-value" id="stat-total">—</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">نتائج منشورة</span>
+              <span class="stat-value stat-value-success" id="stat-published">—</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">نتائج غير منشورة</span>
+              <span class="stat-value stat-value-warn" id="stat-unpublished">—</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">آخر عمليات استيراد</span>
+              <span class="stat-value" id="stat-imports">—</span>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">أحدث النتائج المضافة</h2>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>الطالب</th>
+                      <th>رقم الجلوس</th>
+                      <th>الدرجة</th>
+                      <th>النسبة</th>
+                      <th>الحالة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-body">
+                    <tr><td colspan="5" class="table-empty">جارِ التحميل…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-students" data-view="students" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">نتائج الطلاب</h2>
+              <div class="panel-tools">
+                <input type="search" id="students-search" class="form-input form-input-sm" placeholder="ابحث بالاسم أو رقم الجلوس…" aria-label="بحث">
+                <select id="students-filter" class="form-input form-input-sm" aria-label="تصفية النشر">
+                  <option value="">كل الحالات</option>
+                  <option value="published">منشورة</option>
+                  <option value="unpublished">غير منشورة</option>
+                </select>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>الطالب</th>
+                      <th>رقم الجلوس</th>
+                      <th>العام</th>
+                      <th>الدرجة</th>
+                      <th>النسبة</th>
+                      <th>النشر</th>
+                      <th>تاريخ الإضافة</th>
+                      <th>إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="students-body"></tbody>
+                </table>
+              </div>
+              <div class="pagination" id="students-pagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-add" data-view="add" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title" id="add-form-title">إضافة نتيجة جديدة</h2>
+            </div>
+            <div class="panel-body">
+              <form id="student-form" class="form-grid" novalidate>
+                <input type="hidden" id="edit-id">
+
+                <div class="form-field">
+                  <label for="f-name" class="form-label">اسم الطالب</label>
+                  <input type="text" id="f-name" class="form-input" required>
+                  <p class="form-error" data-error-for="f-name" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-seat" class="form-label">رقم الجلوس</label>
+                  <input type="text" id="f-seat" class="form-input" inputmode="numeric" required>
+                  <p class="form-error" data-error-for="f-seat" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-year" class="form-label">العام الدراسي</label>
+                  <input type="text" id="f-year" class="form-input" placeholder="2025/2026" required>
+                  <p class="form-error" data-error-for="f-year" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-gov" class="form-label">المحافظة</label>
+                  <input type="text" id="f-gov" class="form-input" required>
+                  <p class="form-error" data-error-for="f-gov" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-school" class="form-label">المدرسة</label>
+                  <input type="text" id="f-school" class="form-input" required>
+                  <p class="form-error" data-error-for="f-school" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-dept" class="form-label">القسم</label>
+                  <select id="f-dept" class="form-input" required>
+                    <option value="">اختر القسم</option>
+                    <option value="علمي علوم">علمي علوم</option>
+                    <option value="علمي رياضة">علمي رياضة</option>
+                    <option value="أدبي">أدبي</option>
+                  </select>
+                  <p class="form-error" data-error-for="f-dept" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-total" class="form-label">الدرجة الكلية</label>
+                  <input type="number" id="f-total" class="form-input" min="0" step="0.01" required>
+                  <p class="form-error" data-error-for="f-total" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-max" class="form-label">الدرجة العظمى</label>
+                  <input type="number" id="f-max" class="form-input" min="1" step="0.01" required>
+                  <p class="form-error" data-error-for="f-max" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-status" class="form-label">حالة النتيجة</label>
+                  <select id="f-status" class="form-input" required>
+                    <option value="ناجح">ناجح</option>
+                    <option value="راسب">راسب</option>
+                    <option value="دور ثانٍ">دور ثانٍ</option>
+                  </select>
+                  <p class="form-error" data-error-for="f-status" hidden></p>
+                </div>
+                <div class="form-field">
+                  <label for="f-published" class="form-label">حالة النشر</label>
+                  <select id="f-published" class="form-input">
+                    <option value="false">غير منشورة</option>
+                    <option value="true">منشورة</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <div class="subjects-head">
+                    <span class="form-label">المواد والدرجات</span>
+                    <button type="button" class="btn btn-ghost btn-sm" id="add-subject-btn">+ إضافة مادة</button>
+                  </div>
+                  <div id="subjects-editor" class="subjects-editor"></div>
+                  <p class="form-error" data-error-for="subjects" hidden></p>
+                </div>
+
+                <div class="form-actions form-field-full">
+                  <button type="submit" class="btn btn-primary" id="student-submit">حفظ النتيجة</button>
+                  <button type="button" class="btn btn-ghost" id="student-reset">إلغاء</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-import" data-view="import" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">استيراد النتائج من ملف</h2>
+            </div>
+            <div class="panel-body">
+              <div class="import-tabs" role="tablist" aria-label="نوع الملف">
+                <button class="import-tab is-active" data-type="csv" role="tab" aria-selected="true" type="button">CSV</button>
+                <button class="import-tab" data-type="xlsx" role="tab" aria-selected="false" type="button">XLSX</button>
+                <button class="import-tab" data-type="xml" role="tab" aria-selected="false" type="button">XML</button>
+                <button class="import-tab" data-type="pdf" role="tab" aria-selected="false" type="button">PDF</button>
+              </div>
+
+              <p class="import-hint" id="import-hint">ارفع ملف CSV يحتوي على الأعمدة: student_name, seat_number, academic_year, governorate, school_name, educational_department, total_score, maximum_score, result_status.</p>
+
+              <div class="dropzone" id="dropzone">
+                <input type="file" id="file-input" hidden>
+                <span class="dropzone-icon" aria-hidden="true">⇪</span>
+                <p class="dropzone-text">اسحب الملف هنا أو <button type="button" class="link-btn" id="browse-btn">اختر ملفاً</button></p>
+                <p class="dropzone-sub" id="dropzone-sub">الحد الأقصى 5 ميجابايت</p>
+              </div>
+
+              <div class="import-progress" id="import-progress" hidden>
+                <div class="progress-bar"><span id="progress-fill"></span></div>
+                <p class="progress-text" id="progress-text">جارِ الرفع…</p>
+              </div>
+
+              <div class="preview" id="import-preview" hidden>
+                <div class="preview-head">
+                  <h3 class="preview-title">معاينة قبل الحفظ</h3>
+                  <p class="preview-summary" id="preview-summary"></p>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table data-table-sm">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>الاسم</th>
+                        <th>رقم الجلوس</th>
+                        <th>الدرجة</th>
+                        <th>الحالة</th>
+                      </tr>
+                    </thead>
+                    <tbody id="preview-body"></tbody>
+                  </table>
+                </div>
+                <div class="preview-actions">
+                  <button type="button" class="btn btn-primary" id="confirm-import">تأكيد الاستيراد</button>
+                  <button type="button" class="btn btn-ghost" id="cancel-import">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-export" data-view="export" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">تصدير البيانات</h2>
+            </div>
+            <div class="panel-body">
+              <p class="export-text">يمكنك تصدير كل النتائج أو المنشورة فقط بصيغة CSV.</p>
+              <div class="export-actions">
+                <button type="button" class="btn btn-primary" data-export="all">تصدير كل النتائج</button>
+                <button type="button" class="btn btn-ghost" data-export="published">تصدير المنشورة فقط</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="auth-check" id="auth-check">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="state-text">بنراجع صلاحياتك…</p>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog class="modal" id="confirm-modal" aria-labelledby="confirm-title">
+    <div class="modal-body">
+      <h2 class="modal-title" id="confirm-title">تأكيد العملية</h2>
+      <p class="modal-text" id="confirm-text">هل أنت متأكد؟</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="confirm-yes">تأكيد</button>
+        <button type="button" class="btn btn-ghost" id="confirm-no">إلغاء</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/js/dashboard-john.js" defer></script>
+</body>
+</html>

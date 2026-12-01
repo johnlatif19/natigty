@@ -1,0 +1,26 @@
+{
+  "name": "netigty",
+  "version": "1.0.0",
+  "private": true,
+  "description": "نتيجتي | NETIGTY — منصة نتائج الثانوية العامة المصرية",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "init-db": "node scripts/init-db.js",
+    "create-admin": "node scripts/create-admin.js",
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "fast-xml-parser": "^4.4.1",
+    "pdf-parse": "^1.1.1",
+    "pg": "^8.12.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5",
+    "vercel": "^34.2.0"
+  }
+}

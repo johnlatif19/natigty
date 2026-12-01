@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نتيجتي NETIGTY — استعلم عن نتيجة الثانوية العامة بسهولة وسرعة من خلال رقم الجلوس. منصة مصرية موثوقة لعرض نتائج الطلاب.">
+  <meta name="theme-color" content="#082F5F">
+  <meta property="og:title" content="نتيجتي | NETIGTY — نتيجتك بقت أقرب">
+  <meta property="og:description" content="استعلم عن نتيجتك بسهولة وسرعة من خلال رقم الجلوس.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:image" content="/assets/images/logo.webp">
+  <title>نتيجتي | NETIGTY — نتيجتك بقت أقرب</title>
+  <link rel="icon" type="image/webp" href="/assets/images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">تخطي إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="نتيجتي الصفحة الرئيسية">
+        <img src="/assets/images/logo.webp" alt="شعار نتيجتي" class="brand-logo" width="44" height="44" fetchpriority="high">
+        <span class="brand-text">
+          <span class="brand-name">نتيجتي</span>
+          <span class="brand-en">NETIGTY</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a href="#how" class="nav-link">طريقة الاستعلام</a></li>
+          <li><a href="#features" class="nav-link">المميزات</a></li>
+          <li><a href="#faq" class="nav-link">الأسئلة الشائعة</a></li>
+        </ul>
+      </nav>
+
+      <a href="#search" class="btn btn-primary header-cta">استعلم عن نتيجتك</a>
+
+      <button class="nav-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#how" class="mobile-nav-link">طريقة الاستعلام</a></li>
+        <li><a href="#features" class="mobile-nav-link">المميزات</a></li>
+        <li><a href="#faq" class="mobile-nav-link">الأسئلة الشائعة</a></li>
+        <li><a href="#search" class="mobile-nav-link mobile-nav-cta">استعلم عن نتيجتك</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">منصة نتائج الثانوية العامة</span>
+          <h1 class="hero-title">نتيجتك بقت أقرب!</h1>
+          <p class="hero-subtitle">
+            استعلم عن نتيجتك بسهولة وسرعة من خلال رقم الجلوس، واعرف كل تفاصيل درجاتك في ثوانٍ.
+          </p>
+
+          <form class="search-card" id="search-form" novalidate aria-labelledby="search-title">
+            <h2 id="search-title" class="search-title">ابحث عن نتيجتك</h2>
+            <div class="search-field">
+              <label for="seat-number" class="search-label">رقم الجلوس</label>
+              <input
+                type="text"
+                id="seat-number"
+                name="seatNumber"
+                class="search-input"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="ادخل رقم الجلوس (٨ أرقام)"
+                aria-describedby="seat-hint seat-error"
+                maxlength="12"
+                required
+              >
+              <p class="search-hint" id="seat-hint">رقم الجلوس مكوّن من ٨ أرقام، موجود في بطاقة الجلوس.</p>
+              <p class="search-error" id="seat-error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block search-submit" id="search-submit">
+              <span class="btn-label">استعلم الآن</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+
+            <p class="search-status" id="search-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <div class="hero-card-avatar"></div>
+              <div class="hero-card-lines">
+                <span class="line line-lg"></span>
+                <span class="line line-sm"></span>
+              </div>
+            </div>
+            <div class="hero-card-body">
+              <div class="hero-card-row"><span class="line line-sm"></span><span class="line line-xs"></span></div>
+              <div class="hero-card-row"><span class="line line-sm"></span><span class="line line-xs"></span></div>
+              <div class="hero-card-row"><span class="line line-sm"></span><span class="line line-xs"></span></div>
+            </div>
+            <div class="hero-card-foot">
+              <span class="hero-card-score">٩٥٪</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">خطوات بسيطة</span>
+          <h2 class="section-title">إزاي تجيب نتيجتك؟</h2>
+          <p class="section-subtitle">ثلاث خطوات بس وتكون شفت نتيجتك بالتفصيل.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">١</span>
+            <h3 class="step-title">ادخل رقم الجلوس</h3>
+            <p class="step-text">اكتب رقم الجلوس اللي في بطاقتك في خانة البحث بالأعلى.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">٢</span>
+            <h3 class="step-title">اضغط استعلام</h3>
+            <p class="step-text">هنجهز نتيجتك في لحظات ونعرضهالك بشكل منظم.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">٣</span>
+            <h3 class="step-title">شوف نتيجتك</h3>
+            <p class="step-text">اطلع على كل الدرجات والمواد والتقدير، واطبعها لو حبيت.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">ليه نتيجتي؟</span>
+          <h2 class="section-title">مميزات تهمك</h2>
+          <p class="section-subtitle">صممنا المنصة عشان تكون تجربة سهلة وآمنة على الجميع.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3 class="feature-title">سرعة استعلام</h3>
+            <p class="feature-text">نتيجتك بتظهر في ثواني معدودة، بدون انتظار أو تعقيد.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3 class="feature-title">خصوصية وأمان</h3>
+            <p class="feature-text">بياناتك محمية، والنتائج غير المنشورة مش بتظهر لأي حد.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📱</div>
+            <h3 class="feature-title">متوافق مع الموبايل</h3>
+            <p class="feature-text">الموقع شغال بسلاسة على الموبايل والتابلت والكمبيوتر.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🖨️</div>
+            <h3 class="feature-title">طباعة النتيجة</h3>
+            <p class="feature-text">تقدر تطبع نتيجتك في شكل منظم وسهل القراءة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container faq-inner">
+        <div class="section-head">
+          <span class="section-eyebrow">مساعدة</span>
+          <h2 class="section-title">الأسئلة الشائعة</h2>
+          <p class="section-subtitle">إجابات سريعة على أكثر ما يسأل عنه الطلاب.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-question">فين ألاقي رقم الجلوس؟</summary>
+            <p class="faq-answer">رقم الجلوس موجود في بطاقة الجلوس اللي استلمتها من المدرسة، وبيتكوّن من ٨ أرقام.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">النتيجة مش ظاهرة، أعمل إيه؟</summary>
+            <p class="faq-answer">لو ظهرت رسالة إن النتيجة غير متاحة، فده معناه إن نتيجتك لسه مش منشورة. جرّب تاني بعد شوية أو تواصل مع مدرستك.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">هل الموقع بيحفظ بياناتي؟</summary>
+            <p class="faq-answer">الموقع مش بيطلب أي بيانات شخصية منك، وكل اللي بندخله هو رقم الجلوس لعرض النتيجة فقط.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">أقدر أطبع النتيجة؟</summary>
+            <p class="faq-answer">أيوه، من صفحة النتيجة فيه زرار طباعة بيطلع نسخة منظمة تقدر تحتفظ بيها.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">الموقع رسمي؟</summary>
+            <p class="faq-answer">الموقع بيعرض النتائج اللي بيتيحها المشرفون عليه من مصادرهم المعتمدة، وهو مش بديل عن الجهات الرسمية.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/images/logo.webp" alt="" class="footer-logo" width="36" height="36" loading="lazy">
+        <div>
+          <p class="footer-name">نتيجتي | NETIGTY</p>
+          <p class="footer-tag">نتيجتك بقت أقرب</p>
+        </div>
+      </div>
+      <p class="footer-copy">© <span id="footer-year"></span> نتيجتي | NETIGTY. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script src="/js/index.js" defer></script>
+</body>
+</html>

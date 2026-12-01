@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="عرض نتيجة الطالب بالتفصيل — نتيجتي NETIGTY.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#082F5F">
+  <title>النتيجة | نتيجتي NETIGTY</title>
+  <link rel="icon" type="image/webp" href="/assets/images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/result.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">تخطي إلى المحتوى</a>
+
+  <header class="result-header">
+    <div class="container result-header-inner">
+      <a href="/" class="brand" aria-label="نتيجتي الصفحة الرئيسية">
+        <img src="/assets/images/logo.webp" alt="شعار نتيجتي" class="brand-logo" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">نتيجتي</span>
+          <span class="brand-en">NETIGTY</span>
+        </span>
+      </a>
+      <a href="/" class="btn btn-ghost">العودة للرئيسية</a>
+    </div>
+  </header>
+
+  <main id="main" class="result-main">
+    <div class="container">
+
+      <div class="result-state" id="loading-state" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="state-text">بنجهّز نتيجتك، لحظة من فضلك…</p>
+      </div>
+
+      <div class="result-state" id="error-state" hidden>
+        <div class="state-icon state-icon-error" aria-hidden="true">!</div>
+        <h1 class="state-title">تعذّر عرض النتيجة</h1>
+        <p class="state-text" id="error-message">حدث خطأ غير متوقع. حاول تاني بعد شوية.</p>
+        <a href="/" class="btn btn-primary">العودة للرئيسية</a>
+      </div>
+
+      <div class="result-state" id="empty-state" hidden>
+        <div class="state-icon state-icon-empty" aria-hidden="true">؟</div>
+        <h1 class="state-title">مفيش نتيجة متاحة</h1>
+        <p class="state-text">لم نجد نتيجة منشورة لهذا الرقم. تأكد من رقم الجلوس أو حاول لاحقاً.</p>
+        <a href="/" class="btn btn-primary">بحث برقم آخر</a>
+      </div>
+
+      <article class="result-sheet" id="result-sheet" hidden aria-labelledby="result-title">
+        <header class="result-sheet-head">
+          <div class="sheet-brand">
+            <img src="/assets/images/logo.webp" alt="" class="sheet-logo" width="48" height="48">
+            <div class="sheet-brand-text">
+              <span class="sheet-brand-name">نتيجتي | NETIGTY</span>
+              <span class="sheet-brand-sub">بيان درجات الطالب</span>
+            </div>
+          </div>
+          <div class="sheet-meta">
+            <span class="sheet-meta-label">العام الدراسي</span>
+            <span class="sheet-meta-value" id="r-academic-year">—</span>
+          </div>
+        </header>
+
+        <section class="sheet-student" aria-label="بيانات الطالب">
+          <h1 class="sheet-student-name" id="result-title" id="r-student-name">—</h1>
+          <dl class="sheet-grid">
+            <div class="sheet-field">
+              <dt>رقم الجلوس</dt>
+              <dd id="r-seat-number">—</dd>
+            </div>
+            <div class="sheet-field">
+              <dt>القسم</dt>
+              <dd id="r-department">—</dd>
+            </div>
+            <div class="sheet-field">
+              <dt>المدرسة</dt>
+              <dd id="r-school">—</dd>
+            </div>
+            <div class="sheet-field">
+              <dt>المحافظة</dt>
+              <dd id="r-governorate">—</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="sheet-summary" aria-label="ملخص النتيجة">
+          <div class="summary-card summary-card-primary">
+            <span class="summary-label">الدرجة الكلية</span>
+            <span class="summary-value" id="r-total-score">—</span>
+            <span class="summary-sub">من <span id="r-max-score">—</span></span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">النسبة المئوية</span>
+            <span class="summary-value" id="r-percentage">—</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">حالة النتيجة</span>
+            <span class="summary-value summary-status" id="r-status">—</span>
+          </div>
+        </section>
+
+        <section class="sheet-subjects" aria-labelledby="subjects-title">
+          <h2 class="sheet-section-title" id="subjects-title">درجات المواد</h2>
+          <div class="table-wrap">
+            <table class="subjects-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">المادة</th>
+                  <th scope="col">الدرجة</th>
+                  <th scope="col">من</th>
+                  <th scope="col">النسبة</th>
+                </tr>
+              </thead>
+              <tbody id="subjects-body"></tbody>
+            </table>
+          </div>
+          <p class="no-subjects" id="no-subjects" hidden>لم يتم تسجيل درجات مواد لهذا الطالب.</p>
+        </section>
+
+        <footer class="sheet-foot">
+          <p class="sheet-foot-note">هذا البيان صادر إلكترونياً من منصة نتيجتي ولا يُغني عن المستندات الرسمية.</p>
+          <button type="button" class="btn btn-primary no-print" id="print-btn">طباعة النتيجة</button>
+        </footer>
+      </article>
+
+    </div>
+  </main>
+
+  <script src="/js/result.js" defer></script>
+</body>
+</html>
