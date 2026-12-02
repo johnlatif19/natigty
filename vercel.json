@@ -18,6 +18,10 @@
       "destination": "/login-john.html"
     },
     {
+      "source": "/dashboard",
+      "destination": "/dashboard-john.html"
+    },
+    {
       "source": "/login-dashboard",
       "destination": "/dashboard-john.html"
     },
@@ -31,16 +35,6 @@
     }
   ],
   "redirects": [
-    {
-      "source": "/dashboard-john",
-      "destination": "/dashboard",
-      "permanent": true
-    },
-    {
-      "source": "/dashboard-john.html",
-      "destination": "/dashboard",
-      "permanent": true
-    },
     {
       "source": "/result.html",
       "destination": "/result",
