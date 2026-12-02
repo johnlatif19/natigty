@@ -46,6 +46,23 @@ function parseCsv(text) {
   return rows;
 }
 
+function normalizeSubjects(record) {
+  if (record.subjects === undefined || record.subjects === null || record.subjects === '') {
+    return { ...record, subjects: [] };
+  }
+  if (Array.isArray(record.subjects)) return record;
+  if (typeof record.subjects !== 'string') {
+    return { ...record, _subjectsParseError: true };
+  }
+  try {
+    const parsed = JSON.parse(record.subjects);
+    if (!Array.isArray(parsed)) throw new Error('subjects must be an array');
+    return { ...record, subjects: parsed };
+  } catch {
+    return { ...record, _subjectsParseError: true };
+  }
+}
+
 async function existingKeys(records) {
   const seats = records.map((r) => String(r.seat_number || ''));
   const years = records.map((r) => String(r.academic_year || ''));
@@ -94,6 +111,13 @@ module.exports = async function handler(req, res) {
               ]
             );
             if (result.rows.length === 0) { failed += 1; continue; }
+            for (const subject of data.subjects) {
+              await client.query(
+                `INSERT INTO subjects (student_id, subject_name, score, maximum_score)
+                 VALUES ($1, $2, $3, $4)`,
+                [result.rows[0].id, subject.name, subject.score, subject.maximum_score]
+              );
+            }
             inserted += 1;
           } catch { failed += 1; }
         }
@@ -121,7 +145,8 @@ module.exports = async function handler(req, res) {
     const existing = await existingKeys(raw).catch(() => new Set());
     const seen = new Set();
 
-    const preview = raw.map((r) => {
+    const preview = raw.map((rawRecord) => {
+      const r = normalizeSubjects(rawRecord);
       const padded = {
         ...r,
         is_published: false,
@@ -131,6 +156,9 @@ module.exports = async function handler(req, res) {
         educational_department: r.educational_department || '',
         result_status: r.result_status || '',
       };
+      if (padded._subjectsParseError) {
+        return { ...padded, valid: false, error: 'عمود subjects يجب أن يحتوي على JSON صحيح لمصفوفة المواد' };
+      }
       const { valid, errors, data } = validateStudentRecord(padded, { requireAll: true });
       if (!valid) return { ...padded, valid: false, error: errors[0]?.message };
       const key = `${data.seat_number}::${data.academic_year}`;
