@@ -67,6 +67,12 @@ function parseCookies(req) {
   return out;
 }
 
+function appendSetCookie(res, cookie) {
+  const current = res.getHeader('Set-Cookie');
+  const cookies = current == null ? [] : Array.isArray(current) ? current : [current];
+  res.setHeader('Set-Cookie', [...cookies, cookie]);
+}
+
 function setCsrfCookie(res, token) {
   const secure = process.env.NODE_ENV !== 'development';
   const parts = [
@@ -76,7 +82,7 @@ function setCsrfCookie(res, token) {
     `Max-Age=${Math.floor(TOKEN_TTL_MS / 1000)}`,
   ];
   if (secure) parts.push('Secure');
-  res.setHeader('Set-Cookie', parts.join('; '));
+  appendSetCookie(res, parts.join('; '));
 }
 
 function clearCsrfCookie(res) {
@@ -88,7 +94,7 @@ function clearCsrfCookie(res) {
     'Max-Age=0',
   ];
   if (secure) parts.push('Secure');
-  res.setHeader('Set-Cookie', parts.join('; '));
+  appendSetCookie(res, parts.join('; '));
 }
 
 function getCsrfToken(req) {
