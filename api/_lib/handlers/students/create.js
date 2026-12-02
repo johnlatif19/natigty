@@ -33,7 +33,11 @@ module.exports = async function handler(req, res) {
 
   const { valid, errors, data } = validateStudentRecord(body, { requireAll: true });
   if (!valid) {
-    return response.fail(res, 400, 'بيانات غير صالحة', 'VALIDATION_ERROR');
+    const details = errors.map((item) => item.message).filter(Boolean);
+    const message = details.length
+      ? `بيانات غير صالحة: ${details.join('، ')}`
+      : 'بيانات غير صالحة';
+    return response.fail(res, 400, message, 'VALIDATION_ERROR');
   }
 
   try {
