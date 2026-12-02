@@ -1,49 +1,40 @@
-const { withTransaction, query } = require('../../_lib/db');
-const { requireAdmin } = require('../../_lib/auth');
-const { readJsonBody, validateStudentRecord } = require('../../_lib/validate');
-const response = require('../../_lib/response');
-const logger = require('../../_lib/logger');
+const XLSX = require('xlsx');
+const { withTransaction, query } = require('../../db');
+const { requireAdmin } = require('../../auth');
+const { readJsonBody, validateStudentRecord } = require('../../validate');
+const response = require('../../response');
+const logger = require('../../logger');
 
-const MAX_CSV_BYTES = 5 * 1024 * 1024;
-const REQUIRED_COLUMNS = ['student_name', 'seat_number', 'total_score', 'maximum_score'];
+const MAX_XLSX_BYTES = 5 * 1024 * 1024;
 
-function parseCsvLine(line) {
-  const out = [];
-  let cur = '';
-  let inQuotes = false;
-  for (let i = 0; i < line.length; i += 1) {
-    const ch = line[i];
-    if (inQuotes) {
-      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i += 1; }
-      else if (ch === '"') inQuotes = false;
-      else cur += ch;
-    } else if (ch === '"') inQuotes = true;
-    else if (ch === ',') { out.push(cur); cur = ''; }
-    else cur += ch;
-  }
-  out.push(cur);
-  return out.map((v) => v.trim());
-}
-
-function parseCsv(text) {
-  const clean = text.replace(/^\uFEFF/, '');
-  const lines = clean.split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length < 2) throw new Error('الملف لا يحتوي على صفوف');
-
-  const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase().trim());
-  const missing = REQUIRED_COLUMNS.filter((c) => !headers.includes(c));
-  if (missing.length > 0) {
-    throw new Error(`أعمدة مفقودة: ${missing.join(', ')}`);
+function readWorkbook(buffer) {
+  if (buffer.length > MAX_XLSX_BYTES) {
+    throw Object.assign(new Error('حجم الملف كبير جداً'), { status: 413 });
   }
 
-  const rows = [];
-  for (let i = 1; i < lines.length; i += 1) {
-    const cols = parseCsvLine(lines[i]);
-    const record = {};
-    headers.forEach((h, idx) => { record[h] = cols[idx] ?? ''; });
-    rows.push(record);
+  let workbook;
+  try {
+    workbook = XLSX.read(buffer, { type: 'buffer', cellDates: false });
+  } catch {
+    throw Object.assign(new Error('ملف Excel غير صالح'), { status: 400 });
   }
-  return rows;
+
+  const sheetName = workbook.SheetNames[0];
+  if (!sheetName) throw Object.assign(new Error('لا توجد أوراق في الملف'), { status: 400 });
+
+  const sheet = workbook.Sheets[sheetName];
+  const rows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: false });
+  if (rows.length === 0) throw Object.assign(new Error('الورقة فارغة'), { status: 400 });
+
+  const normalized = rows.map((row) => {
+    const out = {};
+    for (const [key, value] of Object.entries(row)) {
+      out[String(key).toLowerCase().trim()] = value;
+    }
+    return out;
+  });
+
+  return normalized;
 }
 
 async function existingKeys(records) {
@@ -99,12 +90,12 @@ module.exports = async function handler(req, res) {
         }
         await client.query(
           `INSERT INTO import_history (administrator_id, file_type, total_rows, successful_rows, failed_rows)
-           VALUES ($1, 'csv', $2, $3, $4)`,
+           VALUES ($1, 'xlsx', $2, $3, $4)`,
           [session.admin.id, records.length, inserted, failed]
         );
       });
 
-      logger.audit('import.csv.confirmed', { adminId: session.admin.id, inserted, failed });
+      logger.audit('import.xlsx.confirmed', { adminId: session.admin.id, inserted, failed });
       return response.ok(res, { inserted, failed }, `تم استيراد ${inserted} سجل`);
     }
 
@@ -112,11 +103,7 @@ module.exports = async function handler(req, res) {
     if (!file || typeof file !== 'string') return response.badRequest(res, 'الملف مطلوب (base64)');
 
     const buffer = Buffer.from(file, 'base64');
-    if (buffer.length > MAX_CSV_BYTES) return response.fail(res, 413, 'حجم الملف كبير جداً');
-
-    let raw;
-    try { raw = parseCsv(buffer.toString('utf8')); }
-    catch (err) { return response.fail(res, 400, err.message); }
+    const raw = readWorkbook(buffer);
 
     const existing = await existingKeys(raw).catch(() => new Set());
     const seen = new Set();
@@ -149,7 +136,7 @@ module.exports = async function handler(req, res) {
 
     return response.ok(res, { records: preview, summary }, 'تم تحليل الملف');
   } catch (err) {
-    logger.error('admin.imports.csv.exception', { error: err, adminId: session.admin.id });
+    logger.error('admin.imports.xlsx.exception', { error: err, adminId: session.admin.id });
     return response.fail(res, err.status || 500, err.message || 'تعذّر تحليل الملف');
   }
 };

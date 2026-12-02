@@ -1,9 +1,9 @@
 const pdfParse = require('pdf-parse');
-const { withTransaction, query } = require('../../_lib/db');
-const { requireAdmin } = require('../../_lib/auth');
-const { readJsonBody, validateStudentRecord, normalizeDigits } = require('../../_lib/validate');
-const response = require('../../_lib/response');
-const logger = require('../../_lib/logger');
+const { withTransaction, query } = require('../../db');
+const { requireAdmin } = require('../../auth');
+const { readJsonBody, validateStudentRecord, normalizeDigits } = require('../../validate');
+const response = require('../../response');
+const logger = require('../../logger');
 
 const MAX_PDF_BYTES = 5 * 1024 * 1024;
 

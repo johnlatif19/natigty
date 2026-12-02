@@ -1,8 +1,8 @@
-const { withTransaction } = require('../../_lib/db');
-const { requireAdmin } = require('../../_lib/auth');
-const { readJsonBody, validateStudentRecord, isValidId } = require('../../_lib/validate');
-const response = require('../../_lib/response');
-const logger = require('../../_lib/logger');
+const { withTransaction } = require('../../db');
+const { requireAdmin } = require('../../auth');
+const { readJsonBody, validateStudentRecord, isValidId } = require('../../validate');
+const response = require('../../response');
+const logger = require('../../logger');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {

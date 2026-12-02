@@ -1,8 +1,8 @@
-const { query, withTransaction } = require('../../_lib/db');
-const { requireAdmin } = require('../../_lib/auth');
-const { readJsonBody, validateStudentRecord } = require('../../_lib/validate');
-const response = require('../../_lib/response');
-const logger = require('../../_lib/logger');
+const { query, withTransaction } = require('../../db');
+const { requireAdmin } = require('../../auth');
+const { readJsonBody, validateStudentRecord } = require('../../validate');
+const response = require('../../response');
+const logger = require('../../logger');
 
 async function insertSubjects(client, studentId, subjects) {
   for (const subject of subjects) {

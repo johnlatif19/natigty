@@ -1,8 +1,8 @@
-const { withTransaction, query } = require('../../_lib/db');
-const { requireAdmin } = require('../../_lib/auth');
-const { readJsonBody, validateStudentRecord } = require('../../_lib/validate');
-const response = require('../../_lib/response');
-const logger = require('../../_lib/logger');
+const { withTransaction, query } = require('../../db');
+const { requireAdmin } = require('../../auth');
+const { readJsonBody, validateStudentRecord } = require('../../validate');
+const response = require('../../response');
+const logger = require('../../logger');
 const { XMLParser } = require('fast-xml-parser');
 
 const MAX_XML_BYTES = 5 * 1024 * 1024;

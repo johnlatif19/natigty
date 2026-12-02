@@ -1,8 +1,8 @@
-const { query } = require('../../_lib/db');
-const { requireAdmin } = require('../../_lib/auth');
-const { isValidId, normalizeDigits } = require('../../_lib/validate');
-const response = require('../../_lib/response');
-const logger = require('../../_lib/logger');
+const { query } = require('../../db');
+const { requireAdmin } = require('../../auth');
+const { isValidId, normalizeDigits } = require('../../validate');
+const response = require('../../response');
+const logger = require('../../logger');
 
 const PAGE_SIZE_DEFAULT = 10;
 const PAGE_SIZE_MAX = 100;
