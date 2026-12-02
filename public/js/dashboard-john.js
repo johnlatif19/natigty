@@ -571,8 +571,8 @@
         tab.setAttribute('aria-selected', 'true');
         state.importType = tab.dataset.type;
         const hints = {
-          csv: 'ارفع ملف CSV يحتوي على الأعمدة: student_name, seat_number, academic_year, governorate, school_name, educational_department, total_score, maximum_score, result_status.',
-          xlsx: 'ارفع ملف Excel (xlsx) بنفس أعمدة CSV.',
+          csv: 'الأعمدة المطلوبة: student_name, seat_number, academic_year, governorate, school_name, educational_department, total_score, maximum_score, result_status. لإضافة درجات المواد أضف عمود subjects واكتب فيه مصفوفة JSON مثل: [{"name":"اللغة العربية","score":75,"maximum_score":80}].',
+          xlsx: 'نفس أعمدة CSV. أضف عمود subjects لدرجات المواد، واكتب قيمة JSON مثل: [{"name":"اللغة العربية","score":75,"maximum_score":80}].',
           xml: 'ارفع ملف XML بالجذر <students> وكل طالب داخل <student>.',
           pdf: 'ارفع PDF نصي (غير ممسوح ضوئياً) بصيغة جداول منظمة.',
         };
