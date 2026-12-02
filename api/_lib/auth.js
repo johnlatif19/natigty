@@ -56,6 +56,12 @@ function parseSessionToken(token) {
   return { sessionId, expiresAt };
 }
 
+function appendSetCookie(res, cookie) {
+  const current = res.getHeader('Set-Cookie');
+  const cookies = current == null ? [] : Array.isArray(current) ? current : [current];
+  res.setHeader('Set-Cookie', [...cookies, cookie]);
+}
+
 function setSessionCookie(res, token) {
   const secure = process.env.NODE_ENV !== 'development';
   const parts = [
@@ -66,7 +72,7 @@ function setSessionCookie(res, token) {
     `Max-Age=${SESSION_TTL_SECONDS}`,
   ];
   if (secure) parts.push('Secure');
-  res.setHeader('Set-Cookie', parts.join('; '));
+  appendSetCookie(res, parts.join('; '));
 }
 
 function clearSessionCookie(res) {
@@ -79,7 +85,7 @@ function clearSessionCookie(res) {
     'Max-Age=0',
   ];
   if (secure) parts.push('Secure');
-  res.setHeader('Set-Cookie', parts.join('; '));
+  appendSetCookie(res, parts.join('; '));
 }
 
 function getSessionToken(req) {
