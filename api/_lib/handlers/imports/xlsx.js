@@ -87,6 +87,7 @@ module.exports = async function handler(req, res) {
           const { valid, data } = validateStudentRecord(record, { requireAll: true });
           if (!valid) { failed += 1; continue; }
           try {
+            await client.query('SAVEPOINT import_student');
             const result = await client.query(
               `INSERT INTO students
                  (student_name, seat_number, academic_year, governorate, school_name,
@@ -101,7 +102,11 @@ module.exports = async function handler(req, res) {
                 data.total_score, data.maximum_score, data.percentage, data.result_status,
               ]
             );
-            if (result.rows.length === 0) { failed += 1; continue; }
+            if (result.rows.length === 0) {
+              await client.query('RELEASE SAVEPOINT import_student');
+              failed += 1;
+              continue;
+            }
             for (const subject of data.subjects) {
               await client.query(
                 `INSERT INTO subjects (student_id, subject_name, score, maximum_score)
@@ -109,8 +114,13 @@ module.exports = async function handler(req, res) {
                 [result.rows[0].id, subject.name, subject.score, subject.maximum_score]
               );
             }
+            await client.query('RELEASE SAVEPOINT import_student');
             inserted += 1;
-          } catch { failed += 1; }
+          } catch {
+            await client.query('ROLLBACK TO SAVEPOINT import_student');
+            await client.query('RELEASE SAVEPOINT import_student');
+            failed += 1;
+          }
         }
         await client.query(
           `INSERT INTO import_history (administrator_id, file_type, total_rows, successful_rows, failed_rows)
