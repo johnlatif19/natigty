@@ -9,19 +9,17 @@ const handlers = {
 };
 
 function resolveAction(req) {
-  const queryAction = Array.isArray(req.query?.action)
-    ? req.query.action[0]
-    : req.query?.action;
+  const queryAction = Array.isArray(req.query?.action) ? req.query.action[0] : req.query?.action;
   if (queryAction) return String(queryAction).toLowerCase();
 
-  // Support both direct path requests and Vercel-rewritten requests.
   const requestUrl = new URL(req.url || '/', 'http://localhost');
   const urlAction = requestUrl.searchParams.get('action');
   if (urlAction) return urlAction.toLowerCase();
 
-  const match = requestUrl.pathname.match(/\\/api\\/admin\\/students\\/(index|create|update|delete|publish)\\/?$/i);
-  if (match) return match[1].toLowerCase();
-
+  const parts = requestUrl.pathname.split('/').filter(Boolean);
+  if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'students' && handlers[parts[3]]) {
+    return parts[3].toLowerCase();
+  }
   return req.method === 'GET' ? 'index' : '';
 }
 
