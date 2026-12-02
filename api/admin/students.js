@@ -20,7 +20,10 @@ function resolveAction(req) {
   if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'students' && handlers[parts[3]]) {
     return parts[3].toLowerCase();
   }
-  return req.method === 'GET' ? 'index' : '';
+  if (req.method === 'GET') return 'index';
+  // POST to the collection endpoint is the legacy create operation.
+  if (req.method === 'POST') return 'create';
+  return '';
 }
 
 module.exports = async function handler(req, res) {
