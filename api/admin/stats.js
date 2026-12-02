@@ -1,7 +1,7 @@
-const { query } = require('../../_lib/db');
-const { requireAdmin } = require('../../_lib/auth');
-const response = require('../../_lib/response');
-const logger = require('../../_lib/logger');
+const { query } = require('../_lib/db');
+const { requireAdmin } = require('../_lib/auth');
+const response = require('../_lib/response');
+const logger = require('../_lib/logger');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
