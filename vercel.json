@@ -32,16 +32,6 @@
   ],
   "redirects": [
     {
-      "source": "/login-john",
-      "destination": "/login",
-      "permanent": true
-    },
-    {
-      "source": "/login-john.html",
-      "destination": "/login",
-      "permanent": true
-    },
-    {
       "source": "/dashboard-john",
       "destination": "/dashboard",
       "permanent": true
