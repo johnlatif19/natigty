@@ -36,11 +36,6 @@ module.exports = async function handler(req, res) {
     return response.badRequest(res, 'بيانات الدخول غير صحيحة');
   }
 
-  if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD_HASH) {
-    logger.error('login.misconfigured', {});
-    return response.serverError(res, 'خدمة الدخول غير متاحة حالياً');
-  }
-
   try {
     const result = await login(username, password, req, res);
 
