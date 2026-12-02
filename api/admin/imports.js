@@ -7,8 +7,22 @@ const handlers = {
   xml: require('../_lib/handlers/imports/xml'),
 };
 
+function resolveType(req) {
+  const queryType = Array.isArray(req.query?.type)
+    ? req.query.type[0]
+    : req.query?.type;
+  if (queryType) return String(queryType).toLowerCase();
+
+  const requestUrl = new URL(req.url || '/', 'http://localhost');
+  const urlType = requestUrl.searchParams.get('type');
+  if (urlType) return urlType.toLowerCase();
+
+  const match = requestUrl.pathname.match(/\\/api\\/admin\\/imports\\/(csv|pdf|xlsx|xml)\\/?$/i);
+  return match ? match[1].toLowerCase() : '';
+}
+
 module.exports = async function handler(req, res) {
-  const type = String(req.query?.type || '').toLowerCase();
+  const type = resolveType(req);
   const selected = handlers[type];
   if (!selected) return response.notFound(res, 'نوع ملف غير مدعوم');
   return selected(req, res);
